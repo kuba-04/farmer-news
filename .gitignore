@@ -1,0 +1,17 @@
+# dependencies
+node_modules/
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
+
+# local env files (only the dev defaults are committed)
+.env*
+!.env.development
+!.env.example

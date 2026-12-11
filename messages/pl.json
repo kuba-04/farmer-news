@@ -1,0 +1,44 @@
+{
+  "Meta": {
+    "title": "Farmer News",
+    "description": "Wiadomości i dyskusje dla rolników"
+  },
+  "Header": {
+    "tagline": "rolnicze wiadomości",
+    "hot": "Popularne",
+    "new": "Nowe",
+    "top": "Najlepsze",
+    "switchLanguage": "English"
+  },
+  "Home": {
+    "heading": "Popularne wpisy",
+    "loading": "Ładowanie…",
+    "empty": "Nie ma jeszcze żadnych wpisów. Wkrótce pojawią się pierwsze.",
+    "error": "Nie udało się wczytać wpisów.",
+    "comments": "{count, plural, =0 {brak komentarzy} one {# komentarz} few {# komentarze} many {# komentarzy} other {# komentarza}}",
+    "points": "{count, plural, one {# punkt} few {# punkty} many {# punktów} other {# punktu}}"
+  },
+  "Footer": {
+    "about": "Farmer News to miejsce rozmów o uprawach, hodowli, maszynach i rynku rolnym.",
+    "today": "Dziś jest {date}"
+  },
+  "NotFound": {
+    "title": "Nie znaleziono strony",
+    "back": "Wróć na stronę główną"
+  },
+  "Categories": {
+    "crops": "Uprawy",
+    "livestock": "Hodowla",
+    "machinery": "Maszyny",
+    "market": "Rynek",
+    "subsidies": "Dotacje i ARiMR",
+    "weather": "Pogoda"
+  },
+  "Item": {
+    "notFound": "Nie znaleziono wpisu.",
+    "replies": "Odpowiedzi",
+    "noReplies": "Nikt jeszcze nie odpowiedział.",
+    "farmer": "rolnik",
+    "back": "Wróć do listy"
+  }
+}

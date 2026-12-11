@@ -1,0 +1,44 @@
+{
+  "Meta": {
+    "title": "Farmer News",
+    "description": "News and discussion for farmers"
+  },
+  "Header": {
+    "tagline": "farming news",
+    "hot": "Hot",
+    "new": "New",
+    "top": "Top",
+    "switchLanguage": "Polski"
+  },
+  "Home": {
+    "heading": "Hot posts",
+    "loading": "Loading…",
+    "empty": "No posts yet. The first ones will appear soon.",
+    "error": "Could not load posts.",
+    "comments": "{count, plural, =0 {no comments} one {# comment} other {# comments}}",
+    "points": "{count, plural, one {# point} other {# points}}"
+  },
+  "Footer": {
+    "about": "Farmer News is a place to talk about crops, livestock, machinery and the farm market.",
+    "today": "Today is {date}"
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "back": "Back to the front page"
+  },
+  "Categories": {
+    "crops": "Crops",
+    "livestock": "Livestock",
+    "machinery": "Machinery",
+    "market": "Market",
+    "subsidies": "Subsidies",
+    "weather": "Weather"
+  },
+  "Item": {
+    "notFound": "Post not found.",
+    "replies": "Replies",
+    "noReplies": "No replies yet.",
+    "farmer": "farmer",
+    "back": "Back to the list"
+  }
+}

@@ -1,0 +1,31 @@
+.list {
+  padding-left: 1.5rem;
+}
+
+.item {
+  margin-bottom: 0.75rem;
+}
+
+.title {
+  color: var(--bs-body-color);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.host {
+  margin-left: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--bs-secondary-color);
+}
+
+.muted {
+  color: var(--bs-secondary-color);
+}
+
+.empty {
+  padding: 2rem;
+  text-align: center;
+  color: var(--bs-secondary-color);
+  border: 1px dashed var(--bs-border-color);
+  border-radius: 0.5rem;
+}

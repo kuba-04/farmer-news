@@ -1,0 +1,73 @@
+.header {
+  background: var(--fn-green);
+  color: #fff;
+  padding: 0.5rem 0;
+}
+
+.headerInner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+}
+
+.brand {
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.2rem;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.logo {
+  font-size: 1.3rem;
+}
+
+.tagline {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.85rem;
+}
+
+.nav {
+  display: flex;
+  gap: 1rem;
+
+  a {
+    color: #fff;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+}
+
+.right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.lang {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.85rem;
+}
+
+.main {
+  padding-top: 1.5rem;
+  padding-bottom: 2rem;
+  min-height: 60vh;
+}
+
+.footer {
+  border-top: 1px solid var(--bs-border-color);
+  padding: 1.5rem 0;
+  font-size: 0.9rem;
+}
+
+.muted {
+  color: var(--bs-secondary-color);
+}

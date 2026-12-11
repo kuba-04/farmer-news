@@ -1,0 +1,80 @@
+// Farmer News Club data model. Shapes follow stacker.news (MIT) so its resolvers
+// can be ported with few changes; money, wallets and territories are left out.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  MEMBER
+  FARMER
+  ADMIN
+}
+
+model User {
+  id          Int      @id @default(autoincrement())
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @default(now()) @updatedAt @map("updated_at")
+  // hex-encoded Nostr public key; the server never stores private keys
+  nostrPubkey String   @unique @map("nostr_pubkey")
+  name        String?  @unique @db.Citext
+  role        Role     @default(MEMBER)
+  items       Item[]
+  votes       Vote[]
+
+  @@map("users")
+}
+
+model Item {
+  id            Int                   @id @default(autoincrement())
+  createdAt     DateTime              @default(now()) @map("created_at")
+  updatedAt     DateTime              @default(now()) @updatedAt @map("updated_at")
+  // posts have a title; comments have a parentId and no title
+  title         String?
+  text          String?
+  url           String?
+  // fixed category slug in English, e.g. "crops" (see /c/crops)
+  category      String?
+  userId        Int
+  parentId      Int?
+  rootId        Int?
+  // materialized path of ids, used by the comment tree (as in stacker.news);
+  // the citext and ltree extensions are created in the init migration
+  path          Unsupported("ltree")?
+  upvotes       Int                   @default(0)
+  ncomments     Int                   @default(0)
+  lastCommentAt DateTime?
+  deletedAt     DateTime?
+  user          User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  parent        Item?                 @relation("ParentChildren", fields: [parentId], references: [id])
+  children      Item[]                @relation("ParentChildren")
+  root          Item?                 @relation("RootDescendant", fields: [rootId], references: [id])
+  descendants   Item[]                @relation("RootDescendant")
+  votes         Vote[]
+
+  @@index([createdAt])
+  @@index([userId])
+  @@index([parentId])
+  @@index([rootId])
+  @@index([category])
+  @@index([path], map: "items_path_idx", type: Gist)
+  @@map("items")
+}
+
+model Vote {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now()) @map("created_at")
+  itemId    Int
+  userId    Int
+  item      Item     @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([itemId, userId])
+  @@index([userId])
+  @@map("votes")
+}

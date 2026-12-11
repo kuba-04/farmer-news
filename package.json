@@ -1,0 +1,66 @@
+{
+  "name": "farmernews",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "start": "next start -p ${PORT:-3000}",
+    "migrate": "prisma migrate deploy",
+    "migrate:dev": "dotenv -e .env.local -e .env.development -- prisma migrate dev",
+    "lint": "standard",
+    "test": "node --import ./scripts/register-alias.mjs --test-reporter=spec --test",
+    "worker": "tsx --tsconfig jsconfig.json worker/index.js",
+    "worker:dev": "dotenv -e .env.local -e .env.development -- tsx --tsconfig jsconfig.json --watch worker/index.js",
+    "postinstall": "prisma generate",
+    "db:studio": "dotenv -e .env.local -e .env.development -- prisma studio",
+    "seed": "dotenv -e .env.local -e .env.development -- tsx prisma/seed.js",
+    "db:up": "docker compose up -d --wait",
+    "db:stop": "docker compose stop",
+    "db:reset": "dotenv -e .env.local -e .env.development -- prisma migrate reset --force",
+    "db:empty": "dotenv -e .env.local -e .env.development -- prisma migrate reset --force --skip-seed"
+  },
+  "engines": {
+    "node": ">=22.21.0 <23"
+  },
+  "standard": {
+    "plugins": [
+      "@next/next"
+    ],
+    "extends": [
+      "next"
+    ]
+  },
+  "dependencies": {
+    "@apollo/client": "^4.3.10",
+    "@apollo/server": "^5.5.4",
+    "@as-integrations/next": "^4.1.0",
+    "@graphql-tools/schema": "^10.1.5",
+    "@prisma/client": "^5.22.0",
+    "bootstrap": "^5.3.9",
+    "graphql": "^16.15.0",
+    "graphql-tag": "^2.13.0",
+    "next": "^16.5.1",
+    "next-intl": "^4.17.2",
+    "pg-boss": "^9.0.3",
+    "prisma": "^5.22.0",
+    "react": "^19.2.6",
+    "react-bootstrap": "^2.10.10",
+    "react-dom": "^19.2.6",
+    "rxjs": "^7.8.2",
+    "sass": "^1.109.0",
+    "tsx": "^4.23.15"
+  },
+  "devDependencies": {
+    "@next/eslint-plugin-next": "^16.5.1",
+    "dotenv-cli": "^8.0.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.1",
+    "intl-messageformat": "^11.2.15",
+    "standard": "^17.1.2"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.js"
+  }
+}

@@ -1,0 +1,22 @@
+# Local development database. Run the app and worker on the host:
+#   docker compose up -d && npm run migrate:dev && npm run dev
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: farmer
+      POSTGRES_PASSWORD: farmer
+      POSTGRES_DB: farmernews
+    ports:
+      - "5432:5432"
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U farmer -d farmernews"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  db:

@@ -1,0 +1,33 @@
+.comment {
+  margin-top: 0.9rem;
+}
+
+.meta {
+  font-size: 0.8rem;
+  color: var(--bs-secondary-color);
+}
+
+.author {
+  color: var(--bs-body-color);
+  font-weight: 600;
+}
+
+.badge {
+  margin-left: 0.35rem;
+  background: var(--fn-green);
+  color: #fff;
+  border-radius: 0.25rem;
+  padding: 0 0.3rem;
+  font-size: 0.7rem;
+}
+
+.text {
+  white-space: pre-wrap;
+  margin-top: 0.15rem;
+}
+
+.replies {
+  margin-left: 0.6rem;
+  padding-left: 1rem;
+  border-left: 2px solid #e2e6dc;
+}
