@@ -8,7 +8,10 @@
     "hot": "Popularne",
     "new": "Nowe",
     "top": "Najlepsze",
-    "switchLanguage": "English"
+    "switchLanguage": "English",
+    "post": "Dodaj wpis",
+    "login": "Zaloguj się",
+    "logout": "wyloguj"
   },
   "Home": {
     "heading": "Popularne wpisy",
@@ -16,7 +19,8 @@
     "empty": "Nie ma jeszcze żadnych wpisów. Wkrótce pojawią się pierwsze.",
     "error": "Nie udało się wczytać wpisów.",
     "comments": "{count, plural, =0 {brak komentarzy} one {# komentarz} few {# komentarze} many {# komentarzy} other {# komentarza}}",
-    "points": "{count, plural, one {# punkt} few {# punkty} many {# punktów} other {# punktu}}"
+    "points": "{count, plural, one {# punkt} few {# punkty} many {# punktów} other {# punktu}}",
+    "more": "Więcej"
   },
   "Footer": {
     "about": "Farmer News to miejsce rozmów o uprawach, hodowli, maszynach i rynku rolnym.",
@@ -32,13 +36,86 @@
     "machinery": "Maszyny",
     "market": "Rynek",
     "subsidies": "Dotacje i ARiMR",
-    "weather": "Pogoda"
+    "weather": "Pogoda",
+    "label": "Kategorie"
   },
   "Item": {
     "notFound": "Nie znaleziono wpisu.",
     "replies": "Odpowiedzi",
     "noReplies": "Nikt jeszcze nie odpowiedział.",
     "farmer": "rolnik",
-    "back": "Wróć do listy"
+    "back": "Wróć do listy",
+    "reply": "odpowiedz",
+    "edit": "edytuj",
+    "delete": "usuń",
+    "deleteConfirm": "Na pewno usunąć? Tego nie da się cofnąć.",
+    "deleted": "[usunięte]",
+    "deletedAuthor": "[usunięte]",
+    "deletedPost": "Ten wpis został usunięty.",
+    "collapse": "[–]",
+    "expand": "[+{count}]",
+    "moreReplies": "{count, plural, one {pokaż # odpowiedź} few {pokaż # odpowiedzi} many {pokaż # odpowiedzi} other {pokaż # odpowiedzi}}",
+    "replyIn": "Odpowiedź we wpisie",
+    "parent": "wyżej w wątku",
+    "signInToReply": "Zaloguj się, aby odpowiedzieć"
+  },
+  "Reply": {
+    "placeholder": "Napisz odpowiedź…",
+    "submit": "Odpowiedz",
+    "save": "Zapisz",
+    "cancel": "Anuluj"
+  },
+  "Post": {
+    "newHeading": "Nowy wpis",
+    "editHeading": "Edytuj wpis",
+    "backToPost": "Wróć do wpisu",
+    "title": "Tytuł",
+    "category": "Kategoria",
+    "chooseCategory": "Wybierz kategorię…",
+    "url": "Link",
+    "text": "Treść",
+    "optional": "(opcjonalnie)",
+    "submit": "Opublikuj",
+    "save": "Zapisz zmiany",
+    "newInCategory": "+ Dodaj wpis w tej kategorii"
+  },
+  "Editor": {
+    "write": "Pisz",
+    "preview": "Podgląd",
+    "nothingToPreview": "Nic do podglądu.",
+    "markdownHint": "Możesz używać Markdown: **pogrubienie**, *kursywa*, [link](https://…), listy z „-”."
+  },
+  "Vote": {
+    "upvote": "Daj punkt",
+    "remove": "Cofnij punkt",
+    "own": "To Twój wpis"
+  },
+  "Login": {
+    "heading": "Zaloguj się",
+    "name": "Nazwa użytkownika",
+    "nameHint": "Litery, cyfry i _ (do 32 znaków). Nowa nazwa tworzy nowe konto.",
+    "farmer": "Jestem rolnikiem (oznaczenie „rolnik”)",
+    "submit": "Zaloguj się",
+    "devNotice": "Tymczasowe logowanie w wersji testowej: wystarczy nazwa, bez hasła. Docelowe logowanie pojawi się w kolejnym etapie."
+  },
+  "Errors": {
+    "generic": "Coś poszło nie tak. Spróbuj ponownie.",
+    "signInFirst": "Najpierw się zaloguj.",
+    "forbidden": "Nie masz do tego uprawnień.",
+    "notFound": "Nie znaleziono wpisu.",
+    "editWindowPassed": "Wpis można edytować tylko przez 10 minut od publikacji.",
+    "ownItem": "Nie można dać punktu własnemu wpisowi.",
+    "notYours": "To nie Twój wpis.",
+    "notAPost": "To nie jest wpis.",
+    "notAComment": "To nie jest odpowiedź.",
+    "parentRequired": "Brak wpisu, na który odpowiadasz.",
+    "titleTooShort": "Tytuł musi mieć co najmniej 3 znaki.",
+    "titleTooLong": "Tytuł może mieć najwyżej 180 znaków.",
+    "urlInvalid": "To nie wygląda na poprawny link (http lub https).",
+    "urlTooLong": "Link jest za długi.",
+    "textRequired": "Napisz coś.",
+    "textTooLong": "Tekst może mieć najwyżej 10 000 znaków.",
+    "categoryRequired": "Wybierz kategorię.",
+    "nameInvalid": "Nazwa może zawierać tylko litery, cyfry i _ (do 32 znaków)."
   }
 }

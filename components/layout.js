@@ -1,21 +1,25 @@
 import Head from 'next/head'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
+import { useApolloClient, useQuery } from '@apollo/client/react'
 import { useTranslations, useFormatter, useNow } from 'next-intl'
 import Container from 'react-bootstrap/Container'
+import { ME } from '@/fragments/users'
+import { CATEGORIES } from '@/lib/categories'
 import styles from './layout.module.scss'
 
-export default function Layout ({ children }) {
+export default function Layout ({ children, title }) {
   const t = useTranslations('Header')
   const tMeta = useTranslations('Meta')
   return (
     <>
       <Head>
-        <title>{tMeta('title')}</title>
+        <title>{title ? `${title} · ${tMeta('title')}` : tMeta('title')}</title>
         <meta name='description' content={tMeta('description')} />
         <meta name='viewport' content='width=device-width, initial-scale=1' />
       </Head>
       <Header t={t} />
+      <Categories />
       <Container as='main' className={styles.main}>
         {children}
       </Container>
@@ -41,12 +45,56 @@ function Header ({ t }) {
           <Link href='/top'>{t('top')}</Link>
         </nav>
         <div className={styles.right}>
+          <Link href='/post' className={styles.post}>{t('post')}</Link>
+          <Me />
           <Link href={router.asPath} locale={otherLocale} className={styles.lang}>
             {t('switchLanguage')}
           </Link>
         </div>
       </Container>
     </header>
+  )
+}
+
+function Me () {
+  const t = useTranslations('Header')
+  const router = useRouter()
+  const client = useApolloClient()
+  const { data } = useQuery(ME)
+  const me = data?.me
+
+  if (!me) {
+    if (router.pathname === '/login') return null
+    return <Link href={{ pathname: '/login', query: { callback: router.asPath } }} className={styles.login}>{t('login')}</Link>
+  }
+
+  const logout = async () => {
+    await fetch('/api/dev-login', { method: 'DELETE' })
+    await client.clearStore()
+    await client.refetchQueries({ include: 'active' })
+  }
+
+  return (
+    <span className={styles.me}>
+      <span className={styles.name}>{me.name}</span>
+      <button type='button' className={styles.logout} onClick={logout}>{t('logout')}</button>
+    </span>
+  )
+}
+
+function Categories () {
+  const t = useTranslations('Categories')
+  const router = useRouter()
+  return (
+    <nav className={styles.categories} aria-label={t('label')}>
+      <Container className={styles.categoriesInner}>
+        {CATEGORIES.map(c => (
+          <Link key={c} href={`/c/${c}`} className={router.query.category === c && router.pathname === '/c/[category]' ? styles.activeCategory : undefined}>
+            {t(c)}
+          </Link>
+        ))}
+      </Container>
+    </nav>
   )
 }
 

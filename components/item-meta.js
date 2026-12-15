@@ -1,8 +1,9 @@
 import Link from 'next/link'
 import { useTranslations, useFormatter, useNow } from 'next-intl'
+import FarmerBadge from '@/components/farmer-badge'
 import styles from './item-meta.module.scss'
 
-export default function ItemMeta ({ item, showComments = true }) {
+export default function ItemMeta ({ item, showComments = true, children }) {
   const t = useTranslations('Home')
   const tCat = useTranslations('Categories')
   const format = useFormatter()
@@ -13,12 +14,15 @@ export default function ItemMeta ({ item, showComments = true }) {
       {t('points', { count: item.upvotes })}
       {' · '}
       <span className={styles.author}>{item.user.name}</span>
+      {item.user.role === 'FARMER' && <FarmerBadge />}
       {' · '}
-      <span suppressHydrationWarning>{format.relativeTime(new Date(item.createdAt), now)}</span>
+      <Link href={`/items/${item.id}`} className={styles.time} suppressHydrationWarning>
+        {format.relativeTime(new Date(item.createdAt), now)}
+      </Link>
       {item.category && tCat.has(item.category) && (
         <>
           {' · '}
-          <span className={styles.category}>{tCat(item.category)}</span>
+          <Link href={`/c/${item.category}`} className={styles.category}>{tCat(item.category)}</Link>
         </>
       )}
       {showComments && (
@@ -27,6 +31,7 @@ export default function ItemMeta ({ item, showComments = true }) {
           <Link href={`/items/${item.id}`}>{t('comments', { count: item.ncomments })}</Link>
         </>
       )}
+      {children}
     </div>
   )
 }

@@ -5,6 +5,9 @@ which is released under the MIT License below. Files that contain such code say 
 
 - `scripts/register-alias.mjs`
 - `pages/api/graphql.js` (the Content-Type check on GET requests)
+- `lib/cursor.js` (offset cursors pinned to the first page's time)
+- `api/resolvers/item.js` (item list, item page and the ltree comment tree query)
+- `components/comment.js` (comment layout: collapse, reply, edit window, deeper-thread link)
 
 Add each newly ported file to this list.
 

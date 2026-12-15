@@ -10,6 +10,14 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+// Items are written as DRAFT and become PUBLISHED once they are allowed to go
+// live. Until paid posting arrives, every item is published straight away; with
+// paid posting a draft waits for its payment (see api/item/publish.js).
+enum ItemStatus {
+  DRAFT
+  PUBLISHED
+}
+
 enum Role {
   MEMBER
   FARMER
@@ -49,6 +57,7 @@ model Item {
   upvotes       Int                   @default(0)
   ncomments     Int                   @default(0)
   lastCommentAt DateTime?
+  status        ItemStatus            @default(PUBLISHED)
   deletedAt     DateTime?
   user          User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
   parent        Item?                 @relation("ParentChildren", fields: [parentId], references: [id])
@@ -62,6 +71,7 @@ model Item {
   @@index([parentId])
   @@index([rootId])
   @@index([category])
+  @@index([status, parentId, createdAt])
   @@index([path], map: "items_path_idx", type: Gist)
   @@map("items")
 }
