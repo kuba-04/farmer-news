@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import Head from 'next/head'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
@@ -6,6 +7,7 @@ import { useTranslations, useFormatter, useNow } from 'next-intl'
 import Container from 'react-bootstrap/Container'
 import { ME } from '@/fragments/users'
 import { CATEGORIES } from '@/lib/categories'
+import { signOut, silentSignIn } from '@/lib/sign-in'
 import styles from './layout.module.scss'
 
 export default function Layout ({ children, title }) {
@@ -31,6 +33,9 @@ export default function Layout ({ children, title }) {
 function Header ({ t }) {
   const router = useRouter()
   const otherLocale = router.locale === 'en' ? 'pl' : 'en'
+  // a static page is rendered without its query, so keep it off until the
+  // router is ready, or the first render would not match the server's HTML
+  const here = router.isReady ? router.asPath : router.asPath.split('?')[0]
   return (
     <header className={styles.header}>
       <Container className={styles.headerInner}>
@@ -47,7 +52,7 @@ function Header ({ t }) {
         <div className={styles.right}>
           <Link href='/post' className={styles.post}>{t('post')}</Link>
           <Me />
-          <Link href={router.asPath} locale={otherLocale} className={styles.lang}>
+          <Link href={here} locale={otherLocale} className={styles.lang}>
             {t('switchLanguage')}
           </Link>
         </div>
@@ -56,20 +61,38 @@ function Header ({ t }) {
   )
 }
 
+const AUTH_PAGES = ['/login', '/signup', '/recover']
+
 function Me () {
   const t = useTranslations('Header')
   const router = useRouter()
   const client = useApolloClient()
-  const { data } = useQuery(ME)
+  const { data, loading } = useQuery(ME)
   const me = data?.me
+  const [trying, setTrying] = useState(true)
+
+  // signed out but this device keeps a key: sign in without asking
+  useEffect(() => {
+    if (loading) return
+    if (me || AUTH_PAGES.includes(router.pathname)) {
+      setTrying(false)
+      return
+    }
+    let active = true
+    silentSignIn().then(async user => {
+      if (user) await client.refetchQueries({ include: 'active' })
+      if (active) setTrying(false)
+    })
+    return () => { active = false }
+  }, [loading, me, router.pathname, client])
 
   if (!me) {
-    if (router.pathname === '/login') return null
+    if (AUTH_PAGES.includes(router.pathname) || trying) return null
     return <Link href={{ pathname: '/login', query: { callback: router.asPath } }} className={styles.login}>{t('login')}</Link>
   }
 
   const logout = async () => {
-    await fetch('/api/dev-login', { method: 'DELETE' })
+    await signOut()
     await client.clearStore()
     await client.refetchQueries({ include: 'active' })
   }

@@ -2,8 +2,8 @@ import { ApolloServer } from '@apollo/server'
 import { startServerAndCreateNextHandler } from '@as-integrations/next'
 import { ApolloServerPluginLandingPageDisabled } from '@apollo/server/plugin/disabled'
 import schema from '@/api/schema'
-import models from '@/api/models'
-import { getDevUser } from '@/lib/dev-auth'
+import { getStores } from '@/api/stores'
+import { getMe } from '@/api/auth/session'
 
 const apolloServer = new ApolloServer({
   schema,
@@ -13,9 +13,9 @@ const apolloServer = new ApolloServer({
 
 const apolloHandler = startServerAndCreateNextHandler(apolloServer, {
   context: async (req, res) => {
-    // temporary dev sign-in until real sign-in lands (lib/dev-auth.js)
-    const me = await getDevUser(req, models)
-    return { models, me, headers: req.headers }
+    const stores = await getStores()
+    const me = await getMe(req, stores)
+    return { stores, me, headers: req.headers }
   }
 })
 

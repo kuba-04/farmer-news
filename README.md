@@ -16,7 +16,7 @@ Run every command from the `farmer.news` folder.
 ```sh
 npm install           # install packages (also generates the Prisma client)
 npm run db:up         # start Postgres 16 in Docker on localhost:5432 and wait until it is ready
-npm run migrate:dev   # create the tables (users, items, votes)
+npm run migrate:dev   # create the tables (users, items, votes, sessions)
 npm run seed          # add demo users, posts and replies (optional)
 npm run dev           # start the site
 ```
@@ -27,7 +27,9 @@ Click a "komentarze" link to see a post with its replies.
 ### Every next time
 
 ```sh
+npm install           # only when package.json changed (e.g. after pulling new work)
 npm run db:up         # start Postgres again (your data is still there)
+npm run migrate:dev   # only when there are new migrations; safe to run anyway
 npm run dev
 ```
 
@@ -54,21 +56,38 @@ Stop the site with Ctrl+C. Stop the database with `npm run db:stop`.
 - `migrate:dev` records which migrations ran in a `_prisma_migrations` table, so running it
   again is safe. When `prisma/schema.prisma` changes, it also writes the new migration file.
 - The seed writes ordinary rows through Prisma. Demo users have fake keys made from their
-  names; with the temporary dev sign-in you can still act as them by typing their name. Re-running it resets the demo posts' times
+  names, so nobody can sign in as them. Re-running it resets the demo posts' times
   ("2 hours ago") to the moment you ran it. It refuses to run with `NODE_ENV=production`.
 - All of these use `.env.development`, which points at `localhost`. Put local overrides and
   secrets in `.env.local`; it is not committed.
 - On a server, run `npm run migrate` (applies migrations only). Never run the seed or reset there.
 
-### Signing in while developing
+### Accounts and sign-in
 
-Real sign-in arrives in the "Accounts and sign-in" milestone. Until then `/login` is a
-**temporary dev sign-in**: type any name (letters, digits, `_`) and you are that user; a new
-name creates a new account, and the "I am a farmer" box gives it the farmer badge. Demo
-users from the seed work too, e.g. `jan_z_mazowsza`.
+There are no passwords or emails. Open http://localhost:3000/login:
 
-It is on in `npm run dev` and off in production builds. Set `DEV_LOGIN=true` to turn it on
-for a test server (anyone can then act as anyone), or `DEV_LOGIN=false` to turn it off.
+- **Załóż konto** (`/signup`): pick a name. The browser makes a key from a new
+  12-word recovery code, creates the account and shows the code once. The key stays
+  in this browser (IndexedDB, encrypted with a WebCrypto key that cannot be read out).
+  The server only ever gets the public key.
+- **Coming back** on the same browser signs you in by itself. After **wyloguj** it
+  does not, until you click "Kontynuuj jako …" on `/login`.
+- **Another device** (`/recover`): type the 12 words.
+- **Więcej opcji** on `/login`: sign in with a Nostr browser extension (NIP-07) or a
+  remote signer (NIP-46). A first sign-in this way creates an account named `rolnik_…`.
+
+How it works: the browser asks for a one-time challenge (`/api/auth/challenge`), signs
+an event that carries it and sends it to `/api/auth/signin`, which checks the signature
+(`api/auth/verify.js`) and sets an `HttpOnly` session cookie. Only a hash of the cookie
+is stored (`sessions` table). The worker removes expired challenges and sessions.
+
+`NEXT_PUBLIC_URL` must be the address you open the site at (it is `http://localhost:3000`
+in `.env.development`): sign-in events are bound to it, so opening the site at
+`http://127.0.0.1:3000` will fail to sign in.
+
+The seed's demo users have made-up keys, so nobody can sign in as them; create your own
+account to post. Every page is sent with a strict Content-Security-Policy (only the
+site's own scripts may run; `next.config.js`).
 
 ### Posts, replies and votes
 
@@ -86,8 +105,43 @@ for a test server (anyone can then act as anyone), or `DEV_LOGIN=false` to turn 
 ### Background worker (optional for now)
 
 ```sh
-npm run worker:dev    # runs pg-boss jobs; today only a heartbeat every 15 minutes
+npm run worker:dev    # runs pg-boss jobs: a heartbeat, and hourly cleanup of expired sign-ins
 ```
+
+## Data access and moving to Supabase
+
+Resolvers, API routes and worker jobs never use Prisma or SQL directly. They get a
+`stores` object with small interfaces (`api/stores/index.js`): `items`, `votes`, `users`
+and `auth`. Two adapters implement them:
+
+- `api/stores/postgres`: Prisma on any Postgres 16 with the `citext` and `ltree` extensions
+- `api/stores/memory`: in memory, for fast tests
+
+Both must pass the same contract tests (`test/stores.contract.js`). Adding a new kind of
+data means adding a method to a store and to both adapters, plus a contract test.
+
+### Run on Supabase
+
+Supabase is used only as the database (not Supabase Auth or its SDK). Nothing in the
+code changes; only the environment:
+
+1. Create a Supabase project in an EU region (e.g. Frankfurt).
+2. In **Connect**, copy two connection strings and put them in `.env.local`
+   (or the server's environment):
+
+   ```sh
+   # transaction pooler, port 6543; pgbouncer=true is needed by Prisma 5
+   DATABASE_URL="postgresql://postgres.<ref>:<password>@aws-0-eu-central-1.pooler.supabase.com:6543/postgres?pgbouncer=true&connection_limit=1"
+   # session pooler or direct connection, port 5432; used by migrations
+   DIRECT_URL="postgresql://postgres.<ref>:<password>@aws-0-eu-central-1.pooler.supabase.com:5432/postgres"
+   ```
+
+3. Run `npm run migrate` once. The migrations create the `citext` and `ltree`
+   extensions, which Supabase supports.
+
+To check the adapter against it, run `npx dotenv -e .env.local -- npm test`: the
+Postgres contract tests run whenever `DATABASE_URL` is set. Don't run the seed or
+`db:reset` against a shared database.
 
 ## Checks
 
@@ -97,8 +151,9 @@ npm test        # node --test
 npm run build
 ```
 
-`test/db.test.js` runs posts, replies and votes against a real database when `DATABASE_URL`
-is set, e.g. `npx dotenv -e .env.development -- npm test`; without it those tests are skipped.
+`test/db.test.js` and `test/stores.postgres.test.js` run against a real database when
+`DATABASE_URL` is set, e.g. `npx dotenv -e .env.development -- npm test`; without it those
+tests are skipped and only the in-memory adapter is tested.
 
 CI runs the same checks plus the migrations against Postgres on every push and pull request.
 
@@ -107,11 +162,11 @@ CI runs the same checks plus the migrations against Postgres on every push and p
 | Path | What |
 | --- | --- |
 | `pages/` | Next.js pages; `pages/api/graphql.js` is the GraphQL endpoint |
-| `api/` | GraphQL schema (`typeDefs`), `resolvers`, Prisma client (`models`) |
+| `api/` | GraphQL schema (`typeDefs`), `resolvers`, data access (`stores`), sign-in (`auth`) |
 | `components/` | React components |
 | `fragments/` | GraphQL queries used by the front end |
 | `api/item/` | Ranking SQL and the draft-then-publish step |
-| `lib/` | Shared helpers (`i18n.js`, `apollo.js`, validation, cursors, dev sign-in) |
+| `lib/` | Shared helpers (`i18n.js`, `apollo.js`, validation, cursors, browser key store and sign-in) |
 | `messages/` | UI text: `pl.json` (default) and `en.json` |
 | `prisma/` | `schema.prisma` and migrations |
 | `worker/` | pg-boss background worker |
