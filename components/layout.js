@@ -33,6 +33,9 @@ export default function Layout ({ children, title }) {
 function Header ({ t }) {
   const router = useRouter()
   const otherLocale = router.locale === 'en' ? 'pl' : 'en'
+  // a static page is rendered without its query, so keep it off until the
+  // router is ready, or the first render would not match the server's HTML
+  const here = router.isReady ? router.asPath : router.asPath.split('?')[0]
   return (
     <header className={styles.header}>
       <Container className={styles.headerInner}>
@@ -49,7 +52,7 @@ function Header ({ t }) {
         <div className={styles.right}>
           <Link href='/post' className={styles.post}>{t('post')}</Link>
           <Me />
-          <Link href={router.asPath} locale={otherLocale} className={styles.lang}>
+          <Link href={here} locale={otherLocale} className={styles.lang}>
             {t('switchLanguage')}
           </Link>
         </div>
