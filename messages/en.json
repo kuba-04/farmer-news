@@ -92,11 +92,20 @@
   },
   "Login": {
     "heading": "Sign in",
-    "name": "Username",
-    "nameHint": "Letters, digits and _ (up to 32). A new name creates a new account.",
-    "farmer": "I am a farmer (\"farmer\" badge)",
-    "submit": "Sign in",
-    "devNotice": "Temporary sign-in for testing: a name is enough, no password. Real sign-in arrives in a later milestone."
+    "continueAs": "Continue as {name}",
+    "signingIn": "Signing in…",
+    "notYou": "Not you?",
+    "forget": "Remove the account from this device",
+    "forgetConfirm": "Remove the account from this device? It stays on Farmer News, but to come back on this device you will need your recovery code.",
+    "forgotten": "Account removed from this device.",
+    "alreadySignedIn": "You are signed in as {name}.",
+    "home": "Go to the front page",
+    "newHere": "New here?",
+    "createAccount": "Create account",
+    "haveAccount": "Have an account on another device?",
+    "useRecoveryCode": "Sign in with your recovery code",
+    "moreOptions": "More options",
+    "fewerOptions": "Fewer options"
   },
   "Errors": {
     "generic": "Something went wrong. Please try again.",
@@ -116,6 +125,53 @@
     "textRequired": "Write something.",
     "textTooLong": "The text can have at most 10,000 characters.",
     "categoryRequired": "Choose a category.",
-    "nameInvalid": "Names can only have letters, digits and _ (up to 32)."
+    "nameInvalid": "Names can only have letters, digits and _ (up to 32).",
+    "signInFailed": "Could not sign in. Please try again.",
+    "signInExpired": "Signing in took too long. Please try again.",
+    "nameTaken": "That name is taken. Please pick another.",
+    "noAccount": "There is no account for this code. Check the words or create a new account.",
+    "recoveryCodeInvalid": "That is not a valid code: it needs 12 words from the list, in the same order.",
+    "noExtension": "No Nostr extension found in this browser.",
+    "bunkerInvalid": "Address not recognised. Paste a bunker://… link or a NIP-05 address.",
+    "keyStoreUnavailable": "This browser cannot remember your account (e.g. private mode). Open the site in a normal window."
+  },
+  "Signup": {
+    "heading": "Create account",
+    "intro": "Just pick a name. No email and no password: this device remembers your account.",
+    "name": "User name",
+    "nameHint": "Letters, digits and _ (up to 32). Shown next to your posts.",
+    "submit": "Create account",
+    "creating": "Creating your account…",
+    "haveAccount": "Already have an account? Sign in",
+    "codeHeading": "Save your recovery code",
+    "codeIntro": "These 12 words replace a password. You need them to sign in on another phone or computer, or after clearing your browser.",
+    "codeWarning": "We show it only once. Write it down or keep it somewhere safe and show it to nobody: anyone with these words can post as you.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "download": "Download as a file",
+    "fileHeader": "Farmer News: recovery code for {name}",
+    "fileFooter": "Enter these words on the \"Sign in with your recovery code\" page. Show them to nobody.",
+    "confirm": "I have saved the code somewhere safe",
+    "done": "Done",
+    "notStored": "This browser did not let us remember your account. Next time, sign in with your recovery code."
+  },
+  "Recover": {
+    "heading": "Sign in with your recovery code",
+    "intro": "Enter the 12 words you got when you created your account, in the same order, separated by spaces.",
+    "code": "Recovery code",
+    "submit": "Sign in",
+    "signingIn": "Signing in…",
+    "noCode": "No code? Without it the account cannot be recovered. You can create a new one.",
+    "createAccount": "Create account"
+  },
+  "MoreOptions": {
+    "intro": "For people who already have a Nostr key.",
+    "extension": "Sign in with a Nostr extension (NIP-07)",
+    "or": "or",
+    "bunker": "Remote signer (NIP-46)",
+    "bunkerPlaceholder": "bunker://… or NIP-05 address",
+    "bunkerSubmit": "Connect and sign in",
+    "waiting": "Approve the sign-in in your signer app.",
+    "openSigner": "Open your signer app"
   }
 }

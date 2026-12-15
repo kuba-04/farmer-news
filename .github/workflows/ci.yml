@@ -1,7 +1,7 @@
 name: CI
 on:
   push:
-    branches: [main]
+    branches: [main, master]
   pull_request:
 
 jobs:
@@ -23,6 +23,8 @@ jobs:
           --health-retries 10
     env:
       DATABASE_URL: postgresql://farmer:farmer@localhost:5432/farmernews?schema=public
+      DIRECT_URL: postgresql://farmer:farmer@localhost:5432/farmernews?schema=public
+      NEXT_PUBLIC_URL: http://localhost:3000
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

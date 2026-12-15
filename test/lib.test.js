@@ -3,7 +3,6 @@ import assert from 'node:assert/strict'
 import { decodeCursor, encodeCursor, nextCursorEncoded } from '@/lib/cursor'
 import { normalizeUrl, validateComment, validateName, validatePost } from '@/lib/validate'
 import { hotScore } from '@/api/item/ranking'
-import { readCookie } from '@/lib/dev-auth'
 import { errorKeys } from '@/lib/errors'
 
 test('cursors keep the first page time and move by the page size', () => {
@@ -51,11 +50,6 @@ test('hot ranking favours points but decays with age', () => {
   const popularOld = hotScore({ upvotes: 200, ncomments: 40, createdAt: hoursAgo(24) }, now)
   assert.ok(fresh > old)
   assert.ok(popularOld > fresh)
-})
-
-test('the dev sign-in cookie is read from the cookie header', () => {
-  assert.equal(readCookie({ headers: { cookie: 'a=1; fn_dev_user=42' } }, 'fn_dev_user'), '42')
-  assert.equal(readCookie({ headers: {} }, 'fn_dev_user'), null)
 })
 
 test('API errors map to translation keys', () => {

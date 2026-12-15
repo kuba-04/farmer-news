@@ -1,23 +1,24 @@
-// End-to-end checks of posts, replies and votes against a real database.
+// End-to-end checks of posts, replies and votes through GraphQL on a real database.
 // Runs when DATABASE_URL is set (CI applies the migrations first); skipped otherwise.
 import { test, before, after } from 'node:test'
 import assert from 'node:assert/strict'
 import { graphql } from 'graphql'
 
 const enabled = Boolean(process.env.DATABASE_URL)
-let models, schema, alice, bob
+let models, stores, schema, alice, bob
 
 const tag = `t${Date.now().toString(36)}`
 
 async function run (source, me, variableValues) {
-  const res = await graphql({ schema, source, variableValues, contextValue: { models, me } })
+  const res = await graphql({ schema, source, variableValues, contextValue: { stores, me } })
   if (res.errors) throw res.errors[0]
   return JSON.parse(JSON.stringify(res.data))
 }
 
 before(async () => {
   if (!enabled) return
-  models = (await import('@/api/models')).default
+  models = (await import('@/api/stores/postgres/client')).default
+  stores = (await import('@/api/stores/postgres')).createPostgresStores(models)
   schema = (await import('@/api/schema')).default
   alice = await models.user.create({ data: { name: `${tag}_alice`, nostrPubkey: `${tag}a`, role: 'FARMER' } })
   bob = await models.user.create({ data: { name: `${tag}_bob`, nostrPubkey: `${tag}b` } })

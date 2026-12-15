@@ -6,7 +6,11 @@ which is released under the MIT License below. Files that contain such code say 
 - `scripts/register-alias.mjs`
 - `pages/api/graphql.js` (the Content-Type check on GET requests)
 - `lib/cursor.js` (offset cursors pinned to the first page's time)
-- `api/resolvers/item.js` (item list, item page and the ltree comment tree query)
+- `api/resolvers/item.js` (item list and item page resolvers)
+- `api/stores/postgres/items.js` (item list and the ltree comment tree query, moved from `api/resolvers/item.js`)
+- `api/auth/verify.js` (signed sign-in event check, from `nostrEventAuth`)
+- `lib/auth-event.js` (the sign-in event with a challenge tag)
+- `components/more-options.js` (NIP-07 and NIP-46 sign-in, from `components/nostr-auth.js`)
 - `components/comment.js` (comment layout: collapse, reply, edit window, deeper-thread link)
 
 Add each newly ported file to this list.

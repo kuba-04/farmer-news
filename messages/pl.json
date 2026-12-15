@@ -92,11 +92,20 @@
   },
   "Login": {
     "heading": "Zaloguj się",
-    "name": "Nazwa użytkownika",
-    "nameHint": "Litery, cyfry i _ (do 32 znaków). Nowa nazwa tworzy nowe konto.",
-    "farmer": "Jestem rolnikiem (oznaczenie „rolnik”)",
-    "submit": "Zaloguj się",
-    "devNotice": "Tymczasowe logowanie w wersji testowej: wystarczy nazwa, bez hasła. Docelowe logowanie pojawi się w kolejnym etapie."
+    "continueAs": "Kontynuuj jako {name}",
+    "signingIn": "Logowanie…",
+    "notYou": "To nie Ty?",
+    "forget": "Usuń konto z tego urządzenia",
+    "forgetConfirm": "Usunąć konto z tego urządzenia? Konto zostaje na Farmer News, ale żeby wrócić tu z tego urządzenia, będzie potrzebny kod odzyskiwania.",
+    "forgotten": "Konto usunięte z tego urządzenia.",
+    "alreadySignedIn": "Zalogowano jako {name}.",
+    "home": "Przejdź na stronę główną",
+    "newHere": "Pierwszy raz na Farmer News?",
+    "createAccount": "Załóż konto",
+    "haveAccount": "Masz już konto na innym urządzeniu?",
+    "useRecoveryCode": "Zaloguj się kodem odzyskiwania",
+    "moreOptions": "Więcej opcji",
+    "fewerOptions": "Mniej opcji"
   },
   "Errors": {
     "generic": "Coś poszło nie tak. Spróbuj ponownie.",
@@ -116,6 +125,53 @@
     "textRequired": "Napisz coś.",
     "textTooLong": "Tekst może mieć najwyżej 10 000 znaków.",
     "categoryRequired": "Wybierz kategorię.",
-    "nameInvalid": "Nazwa może zawierać tylko litery, cyfry i _ (do 32 znaków)."
+    "nameInvalid": "Nazwa może zawierać tylko litery, cyfry i _ (do 32 znaków).",
+    "signInFailed": "Nie udało się zalogować. Spróbuj ponownie.",
+    "signInExpired": "Logowanie trwało za długo. Spróbuj ponownie.",
+    "nameTaken": "Ta nazwa jest już zajęta. Wybierz inną.",
+    "noAccount": "Nie ma konta dla tego kodu. Sprawdź słowa albo załóż nowe konto.",
+    "recoveryCodeInvalid": "To nie jest poprawny kod: potrzeba 12 słów z listy, w tej samej kolejności.",
+    "noExtension": "Nie znaleziono rozszerzenia Nostr w tej przeglądarce.",
+    "bunkerInvalid": "Nie rozpoznano adresu. Wklej link bunker://… albo adres NIP-05.",
+    "keyStoreUnavailable": "Ta przeglądarka nie pozwala zapamiętać konta (np. tryb prywatny). Otwórz stronę w zwykłym oknie."
+  },
+  "Signup": {
+    "heading": "Załóż konto",
+    "intro": "Wystarczy nazwa. Bez e-maila i bez hasła: to urządzenie zapamięta Twoje konto.",
+    "name": "Nazwa użytkownika",
+    "nameHint": "Litery, cyfry i _ (do 32 znaków). Będzie widoczna przy Twoich wpisach.",
+    "submit": "Załóż konto",
+    "creating": "Zakładanie konta…",
+    "haveAccount": "Masz już konto? Zaloguj się",
+    "codeHeading": "Zapisz kod odzyskiwania",
+    "codeIntro": "To 12 słów, które zastępują hasło. Będą potrzebne, żeby zalogować się na innym telefonie lub komputerze, albo gdy wyczyścisz przeglądarkę.",
+    "codeWarning": "Pokazujemy go tylko raz. Zapisz go na kartce lub w bezpiecznym miejscu i nikomu nie pokazuj: kto zna te słowa, może pisać jako Ty.",
+    "copy": "Kopiuj",
+    "copied": "Skopiowano",
+    "download": "Pobierz jako plik",
+    "fileHeader": "Farmer News: kod odzyskiwania konta {name}",
+    "fileFooter": "Wpisz te słowa na stronie „Zaloguj się kodem odzyskiwania”. Nie pokazuj ich nikomu.",
+    "confirm": "Kod jest zapisany w bezpiecznym miejscu",
+    "done": "Gotowe",
+    "notStored": "Ta przeglądarka nie pozwoliła zapamiętać konta. Następnym razem zaloguj się kodem odzyskiwania."
+  },
+  "Recover": {
+    "heading": "Zaloguj się kodem odzyskiwania",
+    "intro": "Wpisz 12 słów z zakładania konta, w tej samej kolejności, oddzielone spacjami.",
+    "code": "Kod odzyskiwania",
+    "submit": "Zaloguj się",
+    "signingIn": "Logowanie…",
+    "noCode": "Nie masz kodu? Bez niego nie da się odzyskać konta. Możesz założyć nowe.",
+    "createAccount": "Załóż konto"
+  },
+  "MoreOptions": {
+    "intro": "Dla osób, które mają już klucz Nostr.",
+    "extension": "Zaloguj się rozszerzeniem Nostr (NIP-07)",
+    "or": "lub",
+    "bunker": "Zdalny podpis (NIP-46)",
+    "bunkerPlaceholder": "bunker://… lub adres NIP-05",
+    "bunkerSubmit": "Połącz i zaloguj się",
+    "waiting": "Potwierdź logowanie w aplikacji do podpisywania.",
+    "openSigner": "Otwórz aplikację do podpisywania"
   }
 }
