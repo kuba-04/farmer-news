@@ -1,0 +1,22 @@
+.upvote {
+  border: 0;
+  background: none;
+  padding: 0 0.2rem;
+  line-height: 1;
+  font-size: 0.8rem;
+  color: #9aa592;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--fn-green);
+  }
+}
+
+.voted {
+  color: var(--fn-green);
+}
+
+.spacer {
+  display: inline-block;
+  width: 1.05rem;
+}

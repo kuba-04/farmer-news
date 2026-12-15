@@ -1,0 +1,39 @@
+.text {
+  overflow-wrap: anywhere;
+
+  p,
+  ul,
+  ol,
+  blockquote,
+  pre,
+  table {
+    margin-bottom: 0.5rem;
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+
+  blockquote {
+    border-left: 3px solid #d5dccb;
+    padding-left: 0.75rem;
+    color: var(--bs-secondary-color);
+  }
+
+  pre {
+    background: #f1f0e8;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.25rem;
+    white-space: pre-wrap;
+  }
+
+  table {
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    border: 1px solid var(--bs-border-color);
+    padding: 0.2rem 0.5rem;
+  }
+}

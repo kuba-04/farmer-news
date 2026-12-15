@@ -54,11 +54,34 @@ Stop the site with Ctrl+C. Stop the database with `npm run db:stop`.
 - `migrate:dev` records which migrations ran in a `_prisma_migrations` table, so running it
   again is safe. When `prisma/schema.prisma` changes, it also writes the new migration file.
 - The seed writes ordinary rows through Prisma. Demo users have fake keys made from their
-  names, so nobody can sign in as them. Re-running it resets the demo posts' times
+  names; with the temporary dev sign-in you can still act as them by typing their name. Re-running it resets the demo posts' times
   ("2 hours ago") to the moment you ran it. It refuses to run with `NODE_ENV=production`.
 - All of these use `.env.development`, which points at `localhost`. Put local overrides and
   secrets in `.env.local`; it is not committed.
 - On a server, run `npm run migrate` (applies migrations only). Never run the seed or reset there.
+
+### Signing in while developing
+
+Real sign-in arrives in the "Accounts and sign-in" milestone. Until then `/login` is a
+**temporary dev sign-in**: type any name (letters, digits, `_`) and you are that user; a new
+name creates a new account, and the "I am a farmer" box gives it the farmer badge. Demo
+users from the seed work too, e.g. `jan_z_mazowsza`.
+
+It is on in `npm run dev` and off in production builds. Set `DEV_LOGIN=true` to turn it on
+for a test server (anyone can then act as anyone), or `DEV_LOGIN=false` to turn it off.
+
+### Posts, replies and votes
+
+- `/post` writes a post: a title, a category, and a link, markdown text, or both.
+  Authors can edit a post or reply for 10 minutes and delete it at any time.
+- `/items/<id>` shows a post and its replies, 8 levels deep, sorted hot, new or top.
+  The same URL with a reply's id shows that reply and the replies under it.
+- `/`, `/new`, `/top` and `/c/<category>` (`crops`, `livestock`, `machinery`, `market`,
+  `subsidies`, `weather`) list posts, 30 a page. Hot is points over age, like Hacker News
+  (`api/item/ranking.js`).
+- Upvotes are free, one per user per item, and can be taken back.
+- Every item is saved as a draft and then published (`api/item/publish.js`). Today that
+  happens at once; paid posting will publish only after the BLIK payment.
 
 ### Background worker (optional for now)
 
@@ -74,6 +97,9 @@ npm test        # node --test
 npm run build
 ```
 
+`test/db.test.js` runs posts, replies and votes against a real database when `DATABASE_URL`
+is set, e.g. `npx dotenv -e .env.development -- npm test`; without it those tests are skipped.
+
 CI runs the same checks plus the migrations against Postgres on every push and pull request.
 
 ## Layout
@@ -84,7 +110,8 @@ CI runs the same checks plus the migrations against Postgres on every push and p
 | `api/` | GraphQL schema (`typeDefs`), `resolvers`, Prisma client (`models`) |
 | `components/` | React components |
 | `fragments/` | GraphQL queries used by the front end |
-| `lib/` | Shared helpers (`i18n.js`, `apollo.js`) |
+| `api/item/` | Ranking SQL and the draft-then-publish step |
+| `lib/` | Shared helpers (`i18n.js`, `apollo.js`, validation, cursors, dev sign-in) |
 | `messages/` | UI text: `pl.json` (default) and `en.json` |
 | `prisma/` | `schema.prisma` and migrations |
 | `worker/` | pg-boss background worker |

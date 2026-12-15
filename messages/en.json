@@ -8,7 +8,10 @@
     "hot": "Hot",
     "new": "New",
     "top": "Top",
-    "switchLanguage": "Polski"
+    "switchLanguage": "Polski",
+    "post": "New post",
+    "login": "Sign in",
+    "logout": "sign out"
   },
   "Home": {
     "heading": "Hot posts",
@@ -16,7 +19,8 @@
     "empty": "No posts yet. The first ones will appear soon.",
     "error": "Could not load posts.",
     "comments": "{count, plural, =0 {no comments} one {# comment} other {# comments}}",
-    "points": "{count, plural, one {# point} other {# points}}"
+    "points": "{count, plural, one {# point} other {# points}}",
+    "more": "More"
   },
   "Footer": {
     "about": "Farmer News is a place to talk about crops, livestock, machinery and the farm market.",
@@ -32,13 +36,86 @@
     "machinery": "Machinery",
     "market": "Market",
     "subsidies": "Subsidies",
-    "weather": "Weather"
+    "weather": "Weather",
+    "label": "Categories"
   },
   "Item": {
     "notFound": "Post not found.",
     "replies": "Replies",
     "noReplies": "No replies yet.",
     "farmer": "farmer",
-    "back": "Back to the list"
+    "back": "Back to the list",
+    "reply": "reply",
+    "edit": "edit",
+    "delete": "delete",
+    "deleteConfirm": "Delete this? It cannot be undone.",
+    "deleted": "[deleted]",
+    "deletedAuthor": "[deleted]",
+    "deletedPost": "This post was deleted.",
+    "collapse": "[–]",
+    "expand": "[+{count}]",
+    "moreReplies": "{count, plural, one {show # reply} other {show # replies}}",
+    "replyIn": "Reply in",
+    "parent": "parent",
+    "signInToReply": "Sign in to reply"
+  },
+  "Reply": {
+    "placeholder": "Write a reply…",
+    "submit": "Reply",
+    "save": "Save",
+    "cancel": "Cancel"
+  },
+  "Post": {
+    "newHeading": "New post",
+    "editHeading": "Edit post",
+    "backToPost": "Back to the post",
+    "title": "Title",
+    "category": "Category",
+    "chooseCategory": "Choose a category…",
+    "url": "Link",
+    "text": "Text",
+    "optional": "(optional)",
+    "submit": "Publish",
+    "save": "Save changes",
+    "newInCategory": "+ New post in this category"
+  },
+  "Editor": {
+    "write": "Write",
+    "preview": "Preview",
+    "nothingToPreview": "Nothing to preview.",
+    "markdownHint": "Markdown works: **bold**, *italic*, [link](https://…), lists with \"-\"."
+  },
+  "Vote": {
+    "upvote": "Upvote",
+    "remove": "Take back upvote",
+    "own": "Your own post"
+  },
+  "Login": {
+    "heading": "Sign in",
+    "name": "Username",
+    "nameHint": "Letters, digits and _ (up to 32). A new name creates a new account.",
+    "farmer": "I am a farmer (\"farmer\" badge)",
+    "submit": "Sign in",
+    "devNotice": "Temporary sign-in for testing: a name is enough, no password. Real sign-in arrives in a later milestone."
+  },
+  "Errors": {
+    "generic": "Something went wrong. Please try again.",
+    "signInFirst": "Please sign in first.",
+    "forbidden": "You are not allowed to do that.",
+    "notFound": "Post not found.",
+    "editWindowPassed": "Posts can only be edited for 10 minutes after publishing.",
+    "ownItem": "You cannot upvote your own post.",
+    "notYours": "This is not your post.",
+    "notAPost": "This is not a post.",
+    "notAComment": "This is not a reply.",
+    "parentRequired": "Missing the post you are replying to.",
+    "titleTooShort": "The title needs at least 3 characters.",
+    "titleTooLong": "The title can have at most 180 characters.",
+    "urlInvalid": "That does not look like a valid http or https link.",
+    "urlTooLong": "The link is too long.",
+    "textRequired": "Write something.",
+    "textTooLong": "The text can have at most 10,000 characters.",
+    "categoryRequired": "Choose a category.",
+    "nameInvalid": "Names can only have letters, digits and _ (up to 32)."
   }
 }

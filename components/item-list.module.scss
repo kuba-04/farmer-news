@@ -29,3 +29,13 @@
   border: 1px dashed var(--bs-border-color);
   border-radius: 0.5rem;
 }
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+
+.more {
+  margin-left: 1.5rem;
+}

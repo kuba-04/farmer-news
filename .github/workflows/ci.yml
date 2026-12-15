@@ -31,9 +31,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
-      - run: npm test
       - name: Apply migrations and check the schema matches them
         run: |
           npx prisma migrate deploy
           npx prisma migrate diff --from-url "$DATABASE_URL" --to-schema-datamodel prisma/schema.prisma --exit-code
+      # after migrations, so the database tests (test/db.test.js) run too
+      - run: npm test
       - run: npm run build

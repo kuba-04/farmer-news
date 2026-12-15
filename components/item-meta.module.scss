@@ -1,15 +1,24 @@
 .meta {
   font-size: 0.8rem;
   color: var(--bs-secondary-color);
+
+  a {
+    color: inherit;
+  }
 }
 
 .author {
   color: var(--bs-body-color);
 }
 
+.time {
+  text-decoration: none;
+}
+
 .category {
   background: #e8efe1;
-  color: var(--fn-green);
+  color: var(--fn-green) !important;
   border-radius: 0.25rem;
   padding: 0 0.35rem;
+  text-decoration: none;
 }

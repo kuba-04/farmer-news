@@ -10,3 +10,10 @@ $link-color: #3f6b2a;
 body {
   background: #fbfaf5;
 }
+
+// sticky footer: the page fills the window and the footer sits at the bottom
+#__next {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}

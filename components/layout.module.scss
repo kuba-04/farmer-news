@@ -56,10 +56,77 @@
   font-size: 0.85rem;
 }
 
+.post {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 0.25rem;
+  padding: 0.1rem 0.5rem;
+  font-size: 0.9rem;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.15);
+  }
+}
+
+.login {
+  color: #fff;
+  font-size: 0.9rem;
+}
+
+.me {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.name {
+  font-weight: 600;
+}
+
+.logout {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.85rem;
+  text-decoration: underline;
+}
+
+.categories {
+  background: #eef2e8;
+  border-bottom: 1px solid #dde4d3;
+  font-size: 0.85rem;
+}
+
+.categoriesInner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  padding-top: 0.35rem;
+  padding-bottom: 0.35rem;
+
+  a {
+    color: var(--fn-green);
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+}
+
+.activeCategory {
+  font-weight: 700;
+}
+
 .main {
   padding-top: 1.5rem;
   padding-bottom: 2rem;
-  min-height: 60vh;
+  // take the free height so the footer stays at the bottom on short pages
+  flex: 1 0 auto;
 }
 
 .footer {
