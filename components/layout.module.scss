@@ -125,7 +125,8 @@
 .main {
   padding-top: 1.5rem;
   padding-bottom: 2rem;
-  min-height: 60vh;
+  // take the free height so the footer stays at the bottom on short pages
+  flex: 1 0 auto;
 }
 
 .footer {
